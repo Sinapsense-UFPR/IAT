@@ -1,0 +1,19 @@
+# sinapiat.kutzke.com.br -> NPM aponta para sinapsense_iat:5000
+services:
+  iat:
+    image: sinapsense_iat
+    build:
+      context: .
+    container_name: sinapsense_iat
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads   # antes ficava só dentro do container
+    networks:
+      - homelab_net
+
+networks:
+  homelab_net:
+    external: true
